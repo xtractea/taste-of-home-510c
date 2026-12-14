@@ -9,6 +9,14 @@ steps = [
 ]
 line = f"{dish}: {steps[0]}, {steps[1]}, and {steps[2]}."
 
-target = Path("/output") / "entry.txt"
-target.parent.mkdir(parents=True, exist_ok=True)
-target.write_text(line + "\n", encoding="utf-8")
+def serve(text: str, cap: int = 200) -> Path:
+    if len(text) > cap:
+        raise ValueError(f"recipe line is {len(text)} chars, cap {cap}")
+    target = Path("/output") / "entry.txt"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text + "\n", encoding="utf-8")
+    return target
+
+
+if __name__ == "__main__":
+    serve(line)
